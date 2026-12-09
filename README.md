@@ -70,3 +70,9 @@ Colours, fonts and radii are tokens at the top of `styles/base.css`. Run `npm ru
    - Environment: `NODE_VERSION=22`, `NODE_ENV=production`, `DATABASE_URL`, `SESSION_SECRET`, `CONTACT_ENCRYPTION_KEY`, `CLIENT_URL` (the Vercel URL), `API_URL` (the Render URL), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_MODE=webhook`, `TELEGRAM_WEBHOOK_SECRET`, `PAYMENTS_ENABLED=false`.
 3. **Client on Vercel** (root directory `client`, framework Vite): put the Render URL in `client/vercel.json`. The rewrite sends `/api/*` to Render, so the browser only talks to the Vercel domain and the session cookie stays first-party.
 4. Set `CLIENT_URL` on Render to the final Vercel URL (no trailing slash) and redeploy.
+
+## SEO
+- `client/index.html` holds the title, description, canonical link, Open Graph / Twitter tags and JSON-LD structured data.
+- `client/public/` holds `robots.txt` (blocks `/api/`), `sitemap.xml`, the favicon set, `og-image.png` (1200x630) and `site.webmanifest`. Vite copies them to the site root on build.
+- The live address `https://emergency-contact-vault.vercel.app` is written in `index.html`, `robots.txt` and `sitemap.xml`. If you move to a custom domain, replace it in those three files.
+- Only the landing page is public. Pages behind sign-in and the modals use `#` routes, which search engines treat as the same page.

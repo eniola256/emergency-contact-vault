@@ -1,0 +1,13 @@
+{
+  "name": "AE Vault",
+  "short_name": "AE Vault",
+  "description": "Save your important phone numbers and get them back from any device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfbfa",
+  "theme_color": "#0b63f6",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
